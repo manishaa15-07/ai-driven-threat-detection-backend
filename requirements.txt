@@ -1,0 +1,7 @@
+flask
+sqlalchemy
+pandas
+scikit-learn
+joblib
+requests
+python-dotenv
