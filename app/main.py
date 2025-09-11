@@ -1,10 +1,12 @@
 # app/main.py
 from flask import Flask, request, jsonify
 from datetime import datetime
+from flask_cors import CORS  # Add this import
 from app.db import events_col, alerts_col        # package import
 from app.processor import process_event          # package import
 
 app = Flask(__name__)
+CORS(app)  # Enable CORS for all routes
 
 @app.route("/ingest", methods=["POST"])
 def ingest():
