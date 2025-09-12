@@ -3,7 +3,7 @@ from pymongo import MongoClient
 import os
 
 # ⚠️ Replace with your Atlas connection string
-DB_URL = os.getenv("MONGO_URL", "mongodb+srv://u23cs035_db_user:a1b2c3d4@cluster0.gikjv1k.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0")
+DB_URL = os.getenv("MONGO_URL", "mongodb://localhost:27017/")
 
 # Connect to MongoDB Atlas
 client = MongoClient(DB_URL, tls=True)
