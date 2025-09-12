@@ -305,7 +305,7 @@ class AttackTypeClassifier:
             return 'U2R'
         
         # Default classification based on risk score
-        elif risk_score > 50:
+        elif risk_score > 40:
             return 'Exploits'  # Most common attack type
         else:
             return 'Probe'  # Conservative classification for suspicious activity
@@ -341,9 +341,9 @@ class AlertPrioritizer:
     def get_priority_level(self, priority_score):
         if priority_score >= 80:
             return "🔴 CRITICAL"
-        elif priority_score >= 60:
+        elif priority_score >= 50:
             return "🟡 HIGH"
-        elif priority_score >= 40:
+        elif priority_score >= 20:
             return "🟠 MEDIUM"
         else:
             return "🟢 LOW"
@@ -373,18 +373,18 @@ class ThreatExplainer:
                        for i in top_indices]
         
         # Generate explanation
-        if prediction_proba > 0.7:
+        if prediction_proba > 0.5:
             explanation = f"🚨 HIGH THREAT DETECTED (Confidence: {prediction_proba*100:.1f}%)\n"
             explanation += "Key indicators:\n"
             for feature, importance, value in top_features:
                 explanation += f"• {feature}: {value:.2f} (Weight: {importance:.3f})\n"
-        elif prediction_proba > 0.4:
+        elif prediction_proba > 0.3:
             explanation = f"⚠️ SUSPICIOUS ACTIVITY (Confidence: {prediction_proba*100:.1f}%)\n"
             explanation += "Monitor closely. Contributing factors:\n"
             for feature, importance, value in top_features:
                 explanation += f"• {feature}: {value:.2f}\n"
         else:
-            if prediction_proba >= 0.5:  # predicted Malicious
+            if prediction_proba >= 0.2:  # predicted Malicious
                 explanation = f"⚠️ MALICIOUS ACTIVITY (Confidence: {prediction_proba*100:.1f}%)\n"
             else:  # predicted Normal
                 explanation = f"✅ NORMAL ACTIVITY (Confidence: {(1 - prediction_proba)*100:.1f}%)\n"
@@ -468,13 +468,13 @@ def analyze_csv_advanced(uploaded_file, model, encoders, selected_features, aler
             attack_type = attack_classifier.classify_attack_type(feature_dict, ml_pred, risk_score)
             
             # Enhanced prediction logic that relies on ML model + risk analysis
-            if ml_pred == 1 and risk_score >= 70:
+            if ml_pred == 1 and risk_score >= 60:
                 prediction = 'Malicious'
-            elif ml_pred == 1 and risk_score >= 50:
+            elif ml_pred == 1 and risk_score >= 40:
                 prediction = 'Suspicious' 
             elif risk_score >= 60:  # High risk even if ML says normal
                 prediction = 'Suspicious'
-            elif ml_pred == 1 and risk_score >= 30:  # ML detected but lower risk
+            elif ml_pred == 1 and risk_score >= 20:  # ML detected but lower risk
                 prediction = 'Suspicious'
             else:
                 prediction = 'Normal'
